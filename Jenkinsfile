@@ -19,12 +19,12 @@ pipeline {
                     echo 'Testing2..'      
                     }
                 }
-         }           
+            }
+        }    
         stage('Deploy') {
             steps {
                 echo 'Deploying....'
                 }
             }
-        }  
-    }
+    } 
 }
