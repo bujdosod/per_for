@@ -11,7 +11,7 @@ pipeline {
             parellel {
                 stage ('Test1') {
                     steps {
-                    sh ls -la'
+                    sh 'ls -la'
                     }
                 }
                 stage ('Test2') {
