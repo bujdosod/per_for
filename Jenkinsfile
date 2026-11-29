@@ -8,9 +8,17 @@ pipeline {
             }
         }
         stage('Test') {
-            steps {
-                echo 'Testing..'
-            }
+            parellel {
+                stage ('Test1') {
+                    steps {
+                    sh ls -la'
+                    }
+                }
+                stage ('Test2') {
+                    steps {
+                    echo 'Testing2
+                    {
+                }         
         }
         stage('Deploy') {
             steps {
