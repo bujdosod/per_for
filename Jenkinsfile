@@ -1,30 +1,49 @@
+//Load groovy 
+def gv
+
 pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage("init") {
             steps {
-                echo 'Building..'
+                script {
+                    gv = load "script.groovy"
                 }
+            }
         }
+        stage("Build") {
+            steps {
+                script {
+                    gv.buildApp ()         
+                }
+            }
+        }
+        
         stage('Test') {
             parallel {
                 stage ('Test1') {
                     steps {
-                    echo 'Testing1..'
+                        script {
+                            gv.testApp1()
+                        }
                     }
                 }
                 stage ('Test2') {
                     steps {
-                    echo 'Testing2..'      
+                        script {
+                            gv.testApp2()
+                        }          
                     }
                 }
             }
         }    
         stage('Deploy') {
             steps {
-                echo 'Deploying....'
+                script {
+                    gv.deployApp ()
                 }
             }
+        }
     } 
 }
