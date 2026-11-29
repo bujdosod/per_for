@@ -25,5 +25,7 @@ pipeline {
                 echo 'Deploying....'
                 }
             }
+        }
     }
+}
 }
