@@ -8,7 +8,7 @@ pipeline {
                 }
         }
         stage('Test') {
-            parellel {
+            parallel {
                 stage ('Test1') {
                     steps {
                     echo 'Testing1..'
