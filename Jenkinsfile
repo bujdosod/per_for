@@ -5,25 +5,25 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building..'
-            }
+                }
         }
         stage('Test') {
             parellel {
                 stage ('Test1') {
                     steps {
-                    sh 'ls -la'
+                    echo 'Testing1..'
                     }
                 }
                 stage ('Test2') {
                     steps {
-                    echo 'Testing2
-                    {
-                }         
-        }
+                    echo 'Testing2..'      
+                    }
+                }
+                    
         stage('Deploy') {
             steps {
                 echo 'Deploying....'
+                }
             }
-        }
     }
 }
